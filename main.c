@@ -1,35 +1,26 @@
 #include <stdio.h>
 
 int main(void) {
-    int num1, num2;
-    char op;
+    int answer = 59; // 정답 숫자를 59로 지정해 둡니다[cite: 24].
+    int guess;
+    int trials = 0; // 시도 횟수를 세기 위한 변수입니다[cite: 24].
 
-    printf("enter the calculation : ");
-    // %d와 %c, %d를 연속으로 써서 한 번에 입력받습니다[cite: 96].
-    // %c 앞의 공백 한 칸은 엔터나 띄어쓰기 오류를 방지해 줍니다.
-    scanf("%d %c %d", &num1, &op, &num2);
+    // do-while 문을 통해 정답을 맞출 때까지 입력을 계속 반복합니다[cite: 24].
+    do {
+        printf("Guess a number : ");
+        scanf("%d", &guess);
+        trials++; // 한 번 입력할 때마다 시도 횟수를 1씩 증가시킵니다[cite: 24].
 
-    // 연산자(op)가 무엇인지에 따라 각각 다른 계산 결과를 출력합니다[cite: 96].
-    switch (op) {
-        case '+':
-            printf("%d\n", num1 + num2);
-            break;
-        case '-':
-            printf("%d\n", num1 - num2);
-            break;
-        case '*':
-            printf("%d\n", num1 * num2);
-            break;
-        case '/':
-            printf("%d\n", num1 / num2);
-            break;
-        case '%':
-            printf("%d\n", num1 % num2);
-            break;
-        default:
-            printf("잘못된 연산자입니다.\n");
-            break;
-    }
+        // 입력한 숫자가 정답보다 큰지, 작은지 비교하여 힌트를 출력합니다[cite: 24].
+        if (guess > answer) {
+            printf("high!\n");
+        } else if (guess < answer) {
+            printf("low!\n");
+        }
+    } while (guess != answer); // 정답과 다르면 루프를 반복하고, 같으면 빠져나옵니다[cite: 24].
+
+    // 정답을 맞추면 축하 메시지와 함께 총 시도 횟수를 출력합니다[cite: 24].
+    printf("Congratulation! trials: %d\n", trials);
 
     return 0;
 }
