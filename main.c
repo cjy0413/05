@@ -1,20 +1,18 @@
 #include <stdio.h>
 
 int main(void) {
-    int c;
-    int num = 0; // 숫자의 개수를 저장할 변수[cite: 92]
+    int num;
+    int sum = 0; // 더하기 결과를 저장할 변수를 선언하고 0으로 초기화합니다[cite: 94].
 
-    printf("Input a string: ");
+    printf("Input a number: ");
+    scanf("%d", &num);
 
-    // 엔터키('\n')가 입력될 때까지 한 글자씩 반복해서 읽어옵니다[cite: 92].
-    while ((c = getchar()) != '\n') {
-        // 읽어온 글자가 아스키코드표 기준으로 숫자 '0'부터 '9' 사이인지 확인합니다[cite: 92].
-        if (c >= '0' && c <= '9') {
-            num++; // 조건이 맞으면(숫자이면) 개수를 1씩 증가시킵니다[cite: 92].
-        }
+    // i를 1부터 입력받은 숫자(num)까지 증가시키며 반복합니다[cite: 94].
+    for (int i = 1; i <= num; i++) {
+        sum += i; // sum에 i 값을 계속 더해줍니다[cite: 94].
     }
 
-    printf("the number of digits is %d\n", num);
+    printf("The result is %d\n", sum);
 
     return 0;
 }
